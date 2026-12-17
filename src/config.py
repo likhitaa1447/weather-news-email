@@ -1,8 +1,13 @@
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+def groq_model() -> str:
+    return os.getenv("GROQ_MODEL", "").strip() or "openai/gpt-oss-120b"
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -11,7 +16,7 @@ class Settings:
     )
     timezone: str = os.getenv("TIMEZONE", "Asia/Kolkata")
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
-    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    groq_model: str = field(default_factory=groq_model)
     freenews_api_key: str = os.getenv("FREENEWS_API_KEY", "")
     sender_email: str = os.getenv("SENDER_EMAIL", "")
     receiver_email: str = os.getenv("RECEIVER_EMAIL", "")

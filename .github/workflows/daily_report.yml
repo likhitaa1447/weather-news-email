@@ -37,7 +37,7 @@ jobs:
           WEATHER_LOCATION: "Coimbatore, Tamil Nadu, India"
           TIMEZONE: "Asia/Kolkata"
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
           FREENEWS_API_KEY: ${{ secrets.FREENEWS_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}

@@ -1,7 +1,22 @@
 import unittest
+import os
 from src.email_sender import build_email
+from src.config import Settings
 
 class EmailTests(unittest.TestCase):
+    def test_blank_groq_model_uses_default(self):
+        previous = os.environ.get("GROQ_MODEL")
+        os.environ["GROQ_MODEL"] = "   "
+        try:
+            settings = Settings()
+        finally:
+            if previous is None:
+                os.environ.pop("GROQ_MODEL", None)
+            else:
+                os.environ["GROQ_MODEL"] = previous
+
+        self.assertEqual(settings.groq_model, "openai/gpt-oss-120b")
+
     def test_email_contains_weather_and_news(self):
         weather = {
             "location": "Coimbatore, Tamil Nadu, India",
